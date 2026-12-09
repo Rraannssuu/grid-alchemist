@@ -1,8 +1,8 @@
-<img src="assets/icons/icon.svg" alt="Grid Alchemist Icon" width="128" />
 <div align="center">
-# GRID ALCHEMIST
 
-**A 3×3 Spatial Roguelike Deckbuilder Powered by C++17, Raylib & MariaDB / SQLite**
+<img src="assets/icons/icon.svg" alt="Grid Alchemist Icon" width="128" height="128" />
+
+ # GRID ALCHEMIST
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus)
 ![Raylib](https://img.shields.io/badge/Raylib-5%2F6-black?style=for-the-badge&logo=raylib)
