@@ -1,5 +1,5 @@
 <div align="center">
-
+<img src="assets/icons/icon.svg" alt="Grid Alchemist Icon" width="128" />
 # GRID ALCHEMIST
 
 **A 3×3 Spatial Roguelike Deckbuilder Powered by C++17, Raylib & MariaDB / SQLite**
