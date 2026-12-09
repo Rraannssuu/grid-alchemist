@@ -1,3 +1,0 @@
-/home/rranssu/Documents/grid-alchemist/build/CMakeFiles/GridAlchemist.dir
-/home/rranssu/Documents/grid-alchemist/build/CMakeFiles/edit_cache.dir
-/home/rranssu/Documents/grid-alchemist/build/CMakeFiles/rebuild_cache.dir
