@@ -129,6 +129,7 @@ int main() {
     slotPopScale.fill(1.0f);
 
     std::set<int> discardIndices;
+    bool discardMarkMode = false;
     bool fourColorMode = false;
     ga::RoundResolutionSummary roundSummary{};
     int cascadeLine = 0;
@@ -254,6 +255,7 @@ int main() {
                 selectedHandIdx = -1;
                 draggingHandIdx = -1;
                 discardIndices.clear();
+                discardMarkMode = false;
                 boardErrToast.clear();
                 state = AppState::BOARD;
                 resetAndDealHandAnimations();
@@ -284,6 +286,7 @@ int main() {
         selectedHandIdx = -1;
         draggingHandIdx = -1;
         discardIndices.clear();
+        discardMarkMode = false;
 
         if (session.isBoardFull()) {
             roundSummary = session.resolveRound();
@@ -468,6 +471,7 @@ int main() {
                     selectedHandIdx = -1;
                     draggingHandIdx = -1;
                     discardIndices.clear();
+                    discardMarkMode = false;
                     boardErrToast.clear();
                     if (rs.runPhase == "SHOP") {
                         shopScreen.enterShop(session, catalogs);
@@ -528,6 +532,7 @@ int main() {
                 selectedHandIdx = -1;
                 draggingHandIdx = -1;
                 discardIndices.clear();
+                discardMarkMode = false;
                 state = AppState::BOARD;
                 resetAndDealHandAnimations();
                 triggerBossIntroVfx();
@@ -611,10 +616,15 @@ int main() {
 
                     if (hoveredHandIdx >= 0) {
                         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-                            draggingHandIdx = hoveredHandIdx;
-                            dragPressMouse = mouse;
-                            dragMovedBeyondTap = false;
-                            sfx.playPickup();
+                            if (discardMarkMode) {
+                                if (discardIndices.count(hoveredHandIdx)) discardIndices.erase(hoveredHandIdx);
+                                else if (discardIndices.size() < 3) discardIndices.insert(hoveredHandIdx);
+                            } else {
+                                draggingHandIdx = hoveredHandIdx;
+                                dragPressMouse = mouse;
+                                dragMovedBeyondTap = false;
+                                sfx.playPickup();
+                            }
                         } else if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
                             if (discardIndices.count(hoveredHandIdx)) discardIndices.erase(hoveredHandIdx);
                             else if (discardIndices.size() < 3) discardIndices.insert(hoveredHandIdx);
@@ -1018,37 +1028,46 @@ int main() {
                     1042.0f, 636, 15, GRAY);
             }
 
-            if (state == AppState::BOARD &&
-                ga::ui::drawButton({830, 686, 200, 48},
-                                   TextFormat("Discard (%d)", static_cast<int>(discardIndices.size())),
-                                   MAROON, RED, 18, !discardIndices.empty() && session.discardsLeft() > 0)) {
-                std::vector<int> list(discardIndices.begin(), discardIndices.end());
-                std::vector<DiscardingCardAnim> launched;
-                for (int idx : list) {
-                    if (idx >= 0 && idx < static_cast<int>(hand.size())) {
-                        DiscardingCardAnim d;
-                        d.card = hand[idx];
-                        auto it = handAnimById.find(d.card.runCardId);
-                        d.pos = (it != handAnimById.end()) ? it->second.pos : baseHandCenter(idx);
-                        d.vel = {static_cast<float>(GetRandomValue(640, 860)),
-                                 static_cast<float>(GetRandomValue(-360, -180))};
-                        d.rot = (it != handAnimById.end()) ? it->second.rot : 0.0f;
-                        d.rotSpeed = static_cast<float>(GetRandomValue(220, 460));
-                        d.scale = 1.0f;
-                        launched.push_back(d);
+            if (state == AppState::BOARD) {
+                if (ga::ui::drawButton({830, 686, 200, 48},
+                                       TextFormat("Discard (%d)", static_cast<int>(discardIndices.size())),
+                                       MAROON, RED, 18, !discardIndices.empty() && session.discardsLeft() > 0)) {
+                    std::vector<int> list(discardIndices.begin(), discardIndices.end());
+                    std::vector<DiscardingCardAnim> launched;
+                    for (int idx : list) {
+                        if (idx >= 0 && idx < static_cast<int>(hand.size())) {
+                            DiscardingCardAnim d;
+                            d.card = hand[idx];
+                            auto it = handAnimById.find(d.card.runCardId);
+                            d.pos = (it != handAnimById.end()) ? it->second.pos : baseHandCenter(idx);
+                            d.vel = {static_cast<float>(GetRandomValue(640, 860)),
+                                     static_cast<float>(GetRandomValue(-360, -180))};
+                            d.rot = (it != handAnimById.end()) ? it->second.rot : 0.0f;
+                            d.rotSpeed = static_cast<float>(GetRandomValue(220, 460));
+                            d.scale = 1.0f;
+                            launched.push_back(d);
+                        }
+                    }
+                    if (session.discardCards(list)) {
+                        for (const auto& d : launched) discardingCards.push_back(d);
+                        discardIndices.clear();
+                        discardMarkMode = false;
+                        selectedHandIdx = -1;
+                        draggingHandIdx = -1;
+                        syncHandDrawAnimations(0.14f);
+                        sfx.playPlace();
                     }
                 }
-                if (session.discardCards(list)) {
-                    for (const auto& d : launched) discardingCards.push_back(d);
-                    discardIndices.clear();
-                    selectedHandIdx = -1;
-                    draggingHandIdx = -1;
-                    syncHandDrawAnimations(0.14f);
-                    sfx.playPlace();
+
+                if (ga::ui::drawButton({1042, 686, 212, 48},
+                                       discardMarkMode ? "Mark Mode: ON" : "Mark Discard",
+                                       discardMarkMode ? Color{145, 45, 55, 255} : Color{45, 58, 82, 255},
+                                       {175, 60, 72, 255}, 17)) {
+                    discardMarkMode = !discardMarkMode;
                 }
             }
-            ga::ui::drawTextCentered("DRAG OR CLICK TO PLACE   |   RIGHT-CLICK: DISCARD   |   M: MUTE   |   F11: FULLSCREEN",
-                                     435.0f, 764, 15, GRAY);
+            ga::ui::drawTextCentered("DRAG OR TAP TO PLACE   |   MARK DISCARD / RIGHT-CLICK   |   M: MUTE   |   F11: FULLSCREEN",
+                                     435.0f, 764, 14, GRAY);
 
             // --- ROUND END BACKDROP + VFX + CENTERED ALCHEMY POPUP ---
             if (state == AppState::ROUND_END) {

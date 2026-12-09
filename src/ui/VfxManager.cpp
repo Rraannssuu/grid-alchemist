@@ -3,8 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
-#include <fstream>
-#include <sstream>
+#include <cstdlib>
 
 namespace ga {
 
@@ -83,13 +82,11 @@ bool VfxManager::loadEffect(const std::string& key, const std::string& pngPath, 
         return false;
     }
 
-    std::ifstream ifs(jsonPath);
-    if (!ifs) return false;
-    std::ostringstream ss;
-    ss << ifs.rdbuf();
-    std::string json = ss.str();
+    char* rawText = LoadFileText(jsonPath.c_str());
+    if (!rawText) return false;
+    std::string json(rawText);
+    UnloadFileText(rawText);
 
-    // Parse meta.pixelfx block if present
     auto metaPos = json.find("\"pixelfx\"");
     std::string metaSub = (metaPos != std::string::npos) ? json.substr(metaPos) : json;
 
@@ -164,7 +161,7 @@ void VfxManager::update(float dt) {
         int amp = static_cast<int>(std::ceil(shakeIntensity_));
         currentShakeOffset_.x = static_cast<float>(GetRandomValue(-amp, amp));
         currentShakeOffset_.y = static_cast<float>(GetRandomValue(-amp, amp));
-        shakeIntensity_ *= std::pow(0.02f, dt); // smooth fast decay
+        shakeIntensity_ *= std::pow(0.02f, dt);
     } else {
         shakeIntensity_ = 0.0f;
         currentShakeOffset_ = {0.0f, 0.0f};
