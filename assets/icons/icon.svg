@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep obsidian-emerald backdrop -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13252a"/>
+      <stop offset="100%" stop-color="#070b12"/>
+    </linearGradient>
+
+    <!-- Arcane teal center glow -->
+    <radialGradient id="arcaneGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#164e4b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070b12" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Antique gold gradient -->
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+
+    <!-- Diagonal combo beam -->
+    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <!-- Card face parchment white -->
+    <linearGradient id="cardFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <!-- Crimson suit -->
+    <linearGradient id="crimsonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <!-- Soft drop shadow -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+
+    <!-- Subtle glow for combo line & stars -->
+    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- App Icon Base -->
+  <rect x="16" y="16" width="480" height="480" rx="102" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="256" r="230" fill="url(#arcaneGlow)"/>
+
+  <!-- Double Brass / Gold Border & Corner Rivets -->
+  <rect x="16" y="16" width="480" height="480" rx="102" fill="none" stroke="url(#goldGrad)" stroke-width="8"/>
+  <rect x="30" y="30" width="452" height="452" rx="90" fill="none" stroke="#eab308" stroke-opacity="0.28" stroke-width="2.5"/>
+  <circle cx="62" cy="62" r="5" fill="#fde047" opacity="0.85"/>
+  <circle cx="450" cy="62" r="5" fill="#fde047" opacity="0.85"/>
+  <circle cx="62" cy="450" r="5" fill="#fde047" opacity="0.85"/>
+  <circle cx="450" cy="450" r="5" fill="#fde047" opacity="0.85"/>
+
+  <!-- Arcane Transmutation Circle -->
+  <g opacity="0.34" stroke="#eab308" fill="none">
+    <circle cx="256" cy="256" r="196" stroke-width="2"/>
+    <circle cx="256" cy="256" r="182" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <polygon points="256,74 414,347 98,347" stroke-width="2"/>
+    <polygon points="256,438 98,165 414,165" stroke="#38bdf8" stroke-width="1.8"/>
+  </g>
+
+  <!-- 3x3 Spatial Grid (cells: 94x94, gap: 14, total: 310x310) -->
+  <g stroke-width="2.5">
+    <!-- Row 1 -->
+    <rect x="101" y="101" width="94" height="94" rx="14" fill="#182a34" stroke="#fde047"/>
+    <rect x="209" y="101" width="94" height="94" rx="14" fill="#121e28" stroke="#385260"/>
+    <rect x="317" y="101" width="94" height="94" rx="14" fill="#121e28" stroke="#385260"/>
+    <!-- Row 2 -->
+    <rect x="101" y="209" width="94" height="94" rx="14" fill="#121e28" stroke="#385260"/>
+    <rect x="209" y="209" width="94" height="94" rx="14" fill="#1b323b" stroke="#eab308"/>
+    <rect x="317" y="209" width="94" height="94" rx="14" fill="#121e28" stroke="#385260"/>
+    <!-- Row 3 -->
+    <rect x="101" y="317" width="94" height="94" rx="14" fill="#121e28" stroke="#385260"/>
+    <rect x="209" y="317" width="94" height="94" rx="14" fill="#121e28" stroke="#385260"/>
+    <rect x="317" y="317" width="94" height="94" rx="14" fill="#182a34" stroke="#fde047"/>
+  </g>
+
+  <!-- Subtle rune multiplier labels on outer corners -->
+  <text x="148" y="156" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="22" fill="#fde047" opacity="0.55">3X</text>
+  <text x="364" y="156" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" fill="#4e707d" opacity="0.6">3X</text>
+  <text x="148" y="372" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" fill="#4e707d" opacity="0.6">3X</text>
+  <text x="364" y="372" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="22" fill="#fde047" opacity="0.55">3X</text>
+
+  <!-- Glowing Diagonal Combo Beam (Slot 0 -> Slot 4 -> Slot 8) -->
+  <line x1="138" y1="138" x2="374" y2="374" stroke="url(#beamGrad)" stroke-width="10" stroke-linecap="round" filter="url(#goldGlow)"/>
+  <circle cx="148" cy="148" r="7" fill="#fde047" filter="url(#goldGlow)"/>
+  <circle cx="364" cy="364" r="7" fill="#fde047" filter="url(#goldGlow)"/>
+
+  <!-- Tilted Hero Card (Ace of Hearts) in Center 4X Slot -->
+  <g transform="translate(256, 256) rotate(-8)" filter="url(#dropShadow)">
+    <!-- 3D cardstock bottom thickness -->
+    <rect x="-66" y="-87" width="132" height="184" rx="14" fill="#94a3b8"/>
+    <!-- Card body + gold trim -->
+    <rect x="-66" y="-92" width="132" height="184" rx="14" fill="url(#cardFace)" stroke="url(#goldGrad)" stroke-width="4.5"/>
+
+    <!-- Subtle specular sheen -->
+    <polygon points="-32,-90 12,-90 -24,90 -64,90" fill="#ffffff" opacity="0.45"/>
+
+    <!-- Top-left index -->
+    <text x="-49" y="-60" font-family="sans-serif" font-weight="900" font-size="24" fill="#dc2626">A</text>
+    <path d="M -41 -52 C -43 -56, -49 -56, -49 -51 C -49 -46, -43 -42, -41 -39 C -39 -42, -33 -46, -33 -51 C -33 -56, -39 -56, -41 -52 Z"
+          fill="#dc2626"/>
+
+    <!-- Bottom-right index (mirrored) -->
+    <g transform="rotate(180)">
+      <text x="-49" y="-60" font-family="sans-serif" font-weight="900" font-size="24" fill="#dc2626">A</text>
+      <path d="M -41 -52 C -43 -56, -49 -56, -49 -51 C -49 -46, -43 -42, -41 -39 C -39 -42, -33 -46, -33 -51 C -33 -56, -39 -56, -41 -52 Z"
+            fill="#dc2626"/>
+    </g>
+
+    <!-- Center Crimson Heart -->
+    <path d="M 0 -16 C -7 -32, -32 -32, -32 -8 C -32 12, -9 25, 0 36 C 9 25, 32 12, 32 -8 C 32 -32, 7 -32, 0 -16 Z"
+          fill="url(#crimsonGrad)"/>
+  </g>
+
+  <!-- Arcane Alchemical Sparkles -->
+  <path d="M 358 122 Q 361 139 378 142 Q 361 145 358 162 Q 355 145 338 142 Q 355 139 358 122 Z"
+        fill="#fde047" filter="url(#goldGlow)"/>
+  <path d="M 146 334 Q 148 345 159 347 Q 148 349 146 360 Q 144 349 133 347 Q 144 345 146 334 Z"
+        fill="#38bdf8" filter="url(#goldGlow)"/>
+</svg>
